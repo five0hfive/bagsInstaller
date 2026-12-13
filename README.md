@@ -1,77 +1,30 @@
 # bagsInstaller
 
-`bagsInstaller` is a lightweight R package designed to help quickly set up all dependencies required for running BAGS.  
-It installs CRAN packages, archived packages, checks for Rtools, and provides helper commands to launch BAGS with a single line.
+Installs the R packages needed by [BAGS](https://github.com/tadeu95/BAGS) and launches its Shiny app. The installer uses CRAN for current packages and the versions listed by the BAGS app for the archived packages `seqRFLP`, `bold`, and `worms`.
 
----
-
-## Features
-
-- Automatically installs required CRAN packages
-- Installs archived packages (seqRFLP, worms, bold)
-- Checks for Rtools before compiling packages from source
-- Provides helper functions to run the BAGS app and view help
-
----
-
-#  Installation Options
-
-You can install this package in two ways:
-
----
-
-## Option A — Install directly from GitHub (easier)
-
-First install `devtools` (only needed once):
+## Install from GitHub
 
 ```r
-install.packages("devtools")
+install.packages("remotes", repos = "https://cloud.r-project.org")
+remotes::install_github("five0hfive/bagsInstaller", upgrade = "never")
 ```
 
-Then install the package:
+Alternatively, download the **`bagsInstaller_0.2.0.tar.gz`** source package from [Releases](https://github.com/five0hfive/bagsInstaller/releases) and install it from the download folder:
 
 ```r
-devtools::install_github("five0hfive/bagsInstaller")
-```
----
-
-## Option B — Install from a ZIP file
-
-1. Download the project as a `.zip` file from GitHub
-2. Install it manually in R:
-
-```r
-install.packages("C:/path/to/bagsInstaller.zip", repos = NULL, type = "source")
+install.packages("bagsInstaller_0.2.0.tar.gz", repos = NULL, type = "source")
 ```
 
----
+A GitHub **Download ZIP** archive is not an R source package. If using that download, extract it first, open a terminal in the extracted folder containing `DESCRIPTION`, and run `R CMD INSTALL .`.
 
-#  Usage
-### Don't forget to load the package!
+## Run BAGS
+
 ```r
 library(bagsInstaller)
-```
-### Install all required dependencies
-```r
 install_bags_dependencies()
-```
-
-### Run BAGS
-```r
 run_bags()
 ```
 
-### Show available commands
-```r
-bagsHelp()
-```
+Installing and launching require internet access. Some dependencies may need to compile from source. On Windows, install the [Rtools version that matches R](https://cran.r-project.org/bin/windows/Rtools/) if R reports that build tools are missing. On Linux, use the compiler and development libraries for your distribution if the installation reports missing system headers or libraries.
 
----
-
-# Available Functions
-
-| Function | Description |
-|---------|-------------|
-| `install_bags_dependencies()` | Installs all CRAN + archived packages needed for BAGS. |
-| `run_bags()` | Launches the BAGS Shiny application. |
-| `bagsHelp()` | Lists all available helper commands from this package. |
+Use `bagsHelp()` to list the commands.
