@@ -1,6 +1,6 @@
 # bagsInstaller
 
-Installs the R packages needed by [BAGS](https://github.com/tadeu95/BAGS) and launches its Shiny app. The installer uses CRAN for current packages and the versions listed by the BAGS app for the archived packages `seqRFLP`, `bold`, and `worms`.
+Installs the R packages needed by [BAGS](https://github.com/tadeu95/BAGS) and launches its Shiny app. The installer skips packages that are already installed. For missing current packages it uses CRAN, and for missing archived packages it installs the versions listed by the BAGS app: `seqRFLP`, `bold`, and `worms`.
 
 ## Install from GitHub
 
