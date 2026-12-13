@@ -2,10 +2,17 @@
 % Please edit documentation in R/installer.R
 \name{install_bags_dependencies}
 \alias{install_bags_dependencies}
-\title{Install all required dependencies for the BAGS app}
+\title{Install the BAGS runtime dependencies}
 \usage{
-install_bags_dependencies()
+install_bags_dependencies(repos = "https://cloud.r-project.org", lib = .libPaths()[1L])
+}
+\arguments{
+\item{repos}{CRAN mirror for packages available on CRAN.}
+\item{lib}{R library in which to install missing packages.}
+}
+\value{
+Invisibly returns the names of the runtime packages.
 }
 \description{
-This function checks for missing packages and installs them.
+Installs missing packages from CRAN, then installs the versions of archived packages listed by BAGS.
 }

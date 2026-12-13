@@ -2,10 +2,13 @@
 % Please edit documentation in R/installer.R
 \name{run_bags}
 \alias{run_bags}
-\title{Run the BAGS Shiny App from GitHub}
+\title{Run the BAGS Shiny app from GitHub}
 \usage{
 run_bags()
 }
+\value{
+The value returned by \code{shiny::runGitHub()}.
+}
 \description{
-This function launches the BAGS app hosted on GitHub.
+Checks that the BAGS runtime packages can load, then launches the upstream Shiny app.
 }
