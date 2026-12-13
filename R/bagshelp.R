@@ -6,7 +6,7 @@ bagsHelp <- function() {
   cat("\n=== bagsInstaller Help Menu ===\n\n")
 
   cat("Available Commands:\n")
-  cat("1. install_bags_dependencies()  - Install all required CRAN and archived packages.\n")
+  cat("1. install_bags_dependencies()  - Install the BAGS dependencies from CRAN and its archive.\n")
   cat("2. run_bags()                    - Launch the BAGS application from GitHub.\n")
   cat("3. bagsHelp()                    - Display this help menu.\n\n")
 
