@@ -27,4 +27,6 @@ run_bags()
 
 Installing and launching require internet access. Some dependencies may need to compile from source. On Windows, install the [Rtools version that matches R](https://cran.r-project.org/bin/windows/Rtools/) if R reports that build tools are missing. On Linux, use the compiler and development libraries for your distribution if the installation reports missing system headers or libraries.
 
+On Debian-based systems, install `libxml2-dev` if `xml2` reports a missing `libxml/tree.h` header, and `libuv1-dev` if `fs` reports a missing `uv.h` header. Then run `install_bags_dependencies()` again; it skips packages that already installed.
+
 Use `bagsHelp()` to list the commands.
