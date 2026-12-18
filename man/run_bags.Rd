@@ -2,7 +2,7 @@
 % Please edit documentation in R/installer.R
 \name{run_bags}
 \alias{run_bags}
-\title{Run the BAGS Shiny app from GitHub}
+\title{Run the legacy BAGS Shiny app from GitHub}
 \usage{
 run_bags()
 }
@@ -11,4 +11,9 @@ The value returned by \code{shiny::runGitHub()}.
 }
 \description{
 Checks that the BAGS runtime packages can load, then launches the upstream Shiny app.
+}
+\details{
+The upstream app cannot retrieve current BOLD records. This function is
+provided for historical use. It downloads and runs the upstream Shiny app
+from GitHub.
 }
