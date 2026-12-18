@@ -7,8 +7,10 @@ bagsHelp <- function() {
 
   cat("Available Commands:\n")
   cat("1. install_bags_dependencies()  - Install the BAGS dependencies from CRAN and its archive.\n")
-  cat("2. run_bags()                    - Launch the BAGS application from GitHub.\n")
+  cat("2. run_bags()                    - Launch the legacy BAGS application from GitHub.\n")
   cat("3. bagsHelp()                    - Display this help menu.\n\n")
+
+  cat("Legacy BAGS cannot retrieve current BOLD records. Use BOLDcuratoR for current barcode data.\n\n")
 
   cat("Usage Example:\n")
   cat("   library(bagsInstaller)\n")

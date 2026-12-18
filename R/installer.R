@@ -53,10 +53,18 @@ install_bags_dependencies <- function(repos = "https://cloud.r-project.org",
   invisible(c(bags_cran, names(bags_archived)))
 }
 
-#' Run the BAGS Shiny app from GitHub
+#' Run the legacy BAGS Shiny app from GitHub
+#' @details The upstream app cannot retrieve current BOLD records. This
+#'   function is provided for historical use. It downloads and runs the
+#'   upstream Shiny app from GitHub.
 #' @return The value returned by shiny::runGitHub().
 #' @export
 run_bags <- function() {
+  warning(
+    "Legacy BAGS cannot retrieve current BOLD records. ",
+    "Use BOLDcuratoR for current barcode data.",
+    call. = FALSE
+  )
   needed <- c(bags_cran, names(bags_archived))
   unavailable <- needed[!vapply(needed, requireNamespace, logical(1), quietly = TRUE)]
   if (length(unavailable)) {
